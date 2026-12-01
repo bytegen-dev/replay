@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { DrawChart } from "@/components/landing/DrawChart";
 import { RollText } from "@/components/RollText";
@@ -7,7 +8,6 @@ import type { DemoCheck } from "@/lib/landingData.ts";
 import { cn } from "@/lib/utils";
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
-const monthYear = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 
 /**
  * The hero's picture: real saved results, one at a time. The light that circles the card's border turns the card to the next
@@ -49,7 +49,9 @@ export function HeroChart({ checks }: { checks: DemoCheck[] }) {
         <DrawChart compact points={check.points} runKey={check.id} height={250} firstDelayMs={600} ariaLabel={`${check.buying} into ${check.name} ${check.timing}: ${usd(check.invested)} put in, worth ${usd(check.value)} today.`} />
       </div>
       <div className="flex items-center justify-between gap-4">
-        <p className="text-xs text-muted-foreground">Last updated {monthYear(check.asOf)}</p>
+        <Link href="/wayback" className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground">
+          Wayback Machine
+        </Link>
         <div role="group" aria-label="Pick an example" className="flex shrink-0 gap-1.5">
           {checks.map((c, i) => (
             <button key={c.id} type="button" aria-label={c.label} aria-pressed={i === index % checks.length} onClick={() => setIndex(i)} className={cn("h-2 transition-all duration-300", i === index % checks.length ? (up ? "w-6 bg-primary" : "w-6 bg-destructive") : up ? "w-2 bg-border hover:bg-muted-foreground" : "w-2 bg-destructive/25 hover:bg-destructive/60")} />
