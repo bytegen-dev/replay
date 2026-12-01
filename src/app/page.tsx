@@ -69,7 +69,7 @@ const faqs = (anon: number, user: number) => [
   {
     q: "Does the CoTrader trade for me?",
     topic: "CoTrader",
-    a: "No. It reads public blockchain data and tells you. It has no key to your wallet and no way to move, buy or sell anything. What it says is information, not financial advice.",
+    a: "No. It watches your wallets and tells you when a rule is met. A trade only happens when you approve it. What it says is information, not financial advice.",
   },
   {
     q: "What does the CoTrader cost?",
@@ -219,7 +219,7 @@ export default function LandingPage() {
             ))}
           </ul>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground" data-reveal-on-scroll style={later()}>
-            It only reads and tells. It has no key to your wallet and cannot trade, buy or sell. Free to start, with 10 chat messages a day, or connect your own OpenRouter account to chat without that limit. Not financial advice.
+            It never trades on its own: every trade is yours to approve. Free to start, with 10 chat messages a day. Not financial advice.
           </p>
         </section>
 
