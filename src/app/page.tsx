@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BellRing, Bot, FlaskConical, MessagesSquare, ScanSearch, SlidersHorizontal, Wallet } from "lucide-react";
+import { BellRing, Bot, FlaskConical, MessagesSquare,SlidersHorizontal, Wallet } from "lucide-react";
 import Link from "next/link";
 import { BandDots } from "@/components/landing/BandDots";
 import { Faq } from "@/components/landing/Faq";
@@ -69,7 +69,7 @@ const faqs = (anon: number, user: number) => [
   {
     q: "Does the CoTrader trade for me?",
     topic: "CoTrader",
-    a: "No. It reads public blockchain data and tells you. It has no key to your wallet and no way to move, buy or sell anything. What it says is information, not financial advice.",
+    a: "No. It watches your wallets and tells you when a rule is met. A trade only happens when you approve it. What it says is information, not financial advice.",
   },
   {
     q: "What does the CoTrader cost?",
@@ -138,12 +138,12 @@ export default function LandingPage() {
               text={HERO_DESCRIPTION}
             />
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href="#recap" className="cut-btn cut-btn-solid inline-flex h-12 items-center justify-center gap-2.5 px-7 text-base font-bold">
-                <ScanSearch className="size-5" aria-hidden />
-                Check your wallet
+              <a href={APP_URL} className="cut-btn cut-btn-solid inline-flex h-12 items-center justify-center gap-2.5 px-7 text-base font-bold">
+                <Bot className="size-5" aria-hidden />
+                Put a CoTrader on watch
               </a>
-              <a href="#cotrader" className="text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground">
-                Meet the CoTrader
+              <a href="#recap" className="text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground">
+                Check your wallet first
               </a>
             </div>
             <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
@@ -219,7 +219,7 @@ export default function LandingPage() {
             ))}
           </ul>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground" data-reveal-on-scroll style={later()}>
-            It only reads and tells. It has no key to your wallet and cannot trade, buy or sell. Free to start, with 10 chat messages a day, or connect your own OpenRouter account to chat without that limit. Not financial advice.
+            It never trades on its own: every trade is yours to approve. Free to start, with 10 chat messages a day. Not financial advice.
           </p>
         </section>
 

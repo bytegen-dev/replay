@@ -63,10 +63,19 @@ export function MobileMenu() {
   // The page behind doesn't scroll while the menu is open.
   useEffect(() => {
     if (!open) return;
-    const before = document.body.style.overflow;
+    const root = document.documentElement;
+    const before = [root.style.overflow, document.body.style.overflow];
+    root.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    // iOS ignores overflow on the body, so touches that start outside the drawer are stopped from moving the page.
+    const stop = (e: TouchEvent) => {
+      if (!(e.target as Element | null)?.closest?.("[data-menu-drawer]")) e.preventDefault();
+    };
+    document.addEventListener("touchmove", stop, { passive: false });
     return () => {
-      document.body.style.overflow = before;
+      root.style.overflow = before[0];
+      document.body.style.overflow = before[1];
+      document.removeEventListener("touchmove", stop);
     };
   }, [open]);
 
@@ -90,13 +99,14 @@ export function MobileMenu() {
           document.body,
         )}
       <DialogPrimitive.Portal>
-        {open && <div aria-hidden className="fixed inset-0 z-[60] bg-background/70 backdrop-blur-sm animate-in fade-in-0 sm:hidden" />}
+        {open && <div aria-hidden className="fixed inset-0 z-[60] touch-none bg-background/70 backdrop-blur-sm animate-in fade-in-0 sm:hidden" />}
         <DialogPrimitive.Content
           onInteractOutside={(e) => {
             // The toggle sits outside the drawer; its own click handles open/close.
             if ((e.target as Element | null)?.closest?.("[data-menu-toggle]")) e.preventDefault();
           }}
-          className="fixed inset-y-0 right-0 z-[65] flex w-[88%] max-w-sm flex-col overflow-y-auto border-l border-border bg-card px-5 pt-[calc(max(0.75rem,env(safe-area-inset-top))+3.5rem)] pb-[max(1.25rem,env(safe-area-inset-bottom))] outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=open]:duration-300 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=closed]:duration-200 sm:hidden"
+          data-menu-drawer
+          className="fixed inset-y-0 right-0 z-[65] flex w-[88%] max-w-sm flex-col overflow-y-auto overscroll-contain border-l border-border bg-card px-5 pt-[calc(max(0.75rem,env(safe-area-inset-top))+3.5rem)] pb-[max(1.25rem,env(safe-area-inset-bottom))] outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=open]:duration-300 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=closed]:duration-200 sm:hidden"
           style={{ backgroundImage: "radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 60%)" }}
         >
           <span className="font-heading absolute top-[max(0.75rem,env(safe-area-inset-top))] left-5 flex h-9 items-center text-sm text-muted-foreground" aria-hidden>
