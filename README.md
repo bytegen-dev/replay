@@ -1,8 +1,9 @@
 # Replay
 
-Replay looks back at money. It has two pages and a public API:
+Replay looks back at money. It has a few pages, docs and a public API:
 
-- **Landing page** (`/`): what Replay is, a live demo of both tools, the waitlist, and a FAQ.
+- **Landing page** (`/`): what Replay is, a live demo of both tools, the CoTrader (its main button opens the app) and a Wayback Machine link on the demo card, the waitlist, and a FAQ.
+- **Docs** (`/docs`): guides for Wayback, the public API and the agent skill, and for the CoTrader app (`/docs/cotrader`): wallets and names, trades and transfers (tokens, up to five wallets in one transfer, Deposit SOL, and Ghost Gas for a Replay wallet with no SOL), paper trading, P&L cards, settings, connections, and what is coming soon (perps, Telegram, auto mode, rooms, private transfers).
 - **Wayback** (`/wayback`), first tab, **What if I had bought** (it used to be called Hindsight, and `/hindsight` still redirects): see what a buy from the past would be worth today. Pick a US stock or ETF (decades of history), a crypto coin or token, or a currency pair, buy once or on a schedule (with or without leverage), and it shows what the buys would have bought and what they are worth now.
 - **Wayback**, second tab, **Timestamp** (`/wayback?view=price`): the price of a token or stock at any past date and time, typed the way people say it.
 - A **public API** and an **AI agent skill** for both.
