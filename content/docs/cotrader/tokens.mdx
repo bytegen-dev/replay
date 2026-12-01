@@ -22,10 +22,12 @@ Token results come from [DexScreener](https://dexscreener.com). Tokens whose poo
 - **Market cap, fully diluted value, liquidity and 24 hour volume.** Market cap is the data source's own estimate and can be wrong, especially for new tokens.
 - **How it moved** over 5 minutes, 1 hour, 6 hours and 24 hours.
 - **Where it trades** and how old its oldest pool is.
-- **What you hold**, if one of your watched wallets holds it.
+- **Your position**, if one of your watched wallets holds it, with a **Buy** and a **Sell** button, a **Paper trade** button, and a share button for a [P&L card](/docs/cotrader/pnl-cards).
 - **Trade on:** links to the token's page on Axiom, GMGN and Pump.fun.
 - **Links** to the project's website and social accounts when it has them, and to DexScreener.
 
 ## Trading
 
-Trading from a token page is **coming soon**. When it arrives it will use a wallet you connect, and every trade will be approved by you in your wallet. Nothing moves without your signature. Until then the page only shows information.
+**Buy** and **Sell** on a token page open a trade window, priced by Jupiter, with a choice of slippage and a warning when the price impact is high. It signs with your **Replay wallet** (if you signed in with email or Google) or a wallet you connected, and your wallet shows the swap and asks you to approve it. Nothing is sent without your signature, and the CoTrader never trades for you. Check the token's address first: anyone can make a token with any name.
+
+**Paper trade** takes you to the token's [paper trading](/docs/cotrader/paper-trading) page, to practice with paper SOL first.

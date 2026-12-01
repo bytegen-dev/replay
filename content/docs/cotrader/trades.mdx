@@ -1,6 +1,6 @@
 ---
 title: Trades
-description: What your wallets hold now and every buy and sell they have made.
+description: What your wallets hold now and the trades they have finished, with Trade, Share P&L and Hide on each.
 ---
 
 The Trades screen has two tabs, and a row of wallet buttons above them to look at one wallet or all of them.
@@ -14,12 +14,19 @@ What your wallets hold now, one row per token:
 - **Now:** the current price and market cap.
 - **Held, 24h and Liquidity**, then the **value** (with what it cost) and the **P&L** in percent, and when the position opened.
 - **Trade:** small logos that open the token on Axiom, GMGN and Pump.fun.
+- **The three dots:** **Trade** (buy or sell it, see below), **Transfer** (send it to another address), **Share P&L** (make a [P&L card](/docs/cotrader/pnl-cards)) and **Hide** (take it out of the list; **Show them** brings it back).
 
 A token with no live price shows **Dead**.
 
+### Trading and transferring
+
+**Trade** opens a buy or sell window, priced by Jupiter. It signs with your **Replay wallet** if you signed in with email or Google, or with a wallet you connected. It is only available for a position in the wallet that signs. Your wallet shows the swap and asks you to approve it, and nothing is sent without that. **Transfer** works the same way, and asks you to confirm the address before it signs, because a send cannot be undone.
+
 ## History
 
-Every buy, sell and free receive, newest first: the token, what it was, the price and market cap it happened at, the amount, and for a sell what it made or lost over what those tokens cost.
+Your **finished trades**, newest first. A trade is a position from the buy that opened it to the sell that closed it, however many buys and sells were between, so the list is not every buy and sell. Each row shows what you **invested**, what you **received**, the **P&L** (percent and amount), how long you held it and when it closed. A token that arrived free shows no percent, because nothing was invested.
+
+The three dots on a row open **Trade** (to buy the token again), **Share P&L** and **Hide**. A position you have only partly sold is still an open position, so it is not in History.
 
 ## Large lists
 

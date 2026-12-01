@@ -1,0 +1,55 @@
+---
+title: Paper trading
+description: Practice buying and selling with paper SOL at real prices. Nothing in it is real money.
+---
+
+Paper trading lets you try a trade before you risk anything. You start with **100 paper SOL**, buy and sell real tokens at the market's real prices, and see how you would have done. The money is a number in an account: no real SOL or token moves.
+
+It runs on Solana's **test network (devnet)**, through a small program Replay wrote. That is why each paper trade is approved in a wallet, like any transaction, and why the wallet needs a little **test SOL** for network fees.
+
+## Getting started
+
+1. Open **Paper trading** in the sidebar.
+2. Choose the wallet that signs. If you signed in with email or Google, your **Replay wallet** is used by default. You can connect another wallet instead, and switch back at any time.
+3. **Open paper account.** This needs about 0.02 test SOL (most of it is the account's rent). If the wallet has too little, the **Get test SOL** window comes first.
+
+### Getting test SOL
+
+Test SOL is free and worth nothing. Replay can send **0.05 test SOL** to a wallet, **once**: you sign a message to show the wallet is yours, and the program sends it. There is a daily limit across everyone, so if it is used up, the screen points you to [Solana's public faucet](https://faucet.solana.com) (it asks you to sign in with GitHub, and gives test SOL up to two times every eight hours).
+
+## Finding a token
+
+Choose **Search for a ticker or contract address** at the top of the screen, and pick a token (or paste its address). It opens that token's **paper page**: the same chart and details as its normal [token page](/docs/cotrader/tokens), without the "Trade on" links, and with **Buy** and **Sell** buttons. **Live trading** on that page takes you to the real one.
+
+The **Hot** card on the paper screen shows tokens that are trending on Solana, one at a time, each with a **Trade** button.
+
+## Buying and selling
+
+**Buy** or **Sell** opens the trade window: the token (its picture, address, price and market cap), how much, and what you would get. It trades at the price at that moment, in paper SOL. Choose **Proceed** and approve it in your wallet.
+
+- A paper account holds up to **32 open buys** at a time. A sell uses the **oldest buys first**.
+- A price is signed by Replay for that one trade and expires after about a minute. A price cannot be reused.
+- A token with no pool that holds real liquidity has no price and cannot be traded.
+
+## Your positions and history
+
+The **Trades** section on the paper screen has two views, **Positions** and **History**:
+
+- **Positions:** what you hold now, with its cost, worth and gain. The three dots on a row open **Trade**, **Share P&L** and **Hide** (a hidden position is still in your account and still counted in the totals).
+- **History:** your **finished trades**, from the buy that opened a position to the sell that closed it, however many buys and sells were between. Each row shows what you invested, what came out, the gain, how long you held it and when it closed. It is read from the chain, from the newest 50 transactions of your account, so a trade that is older than that is not listed. A position you have only partly sold is not a finished trade, so it is still under Positions.
+
+The tiles on top show your paper **balance**, your **P&L** since you started, and what is in **positions**. **Sync** re-reads the account.
+
+## Reset
+
+**Reset account** (at the foot of the screen, once you have made a trade) closes every open position without selling it and gives you 100 paper SOL again. It asks you to confirm, and your wallet asks you to sign it. It cannot be undone.
+
+## Your CoTrader and paper trades
+
+Your [CoTrader](/docs/cotrader/agents) can read your paper account, so you can ask what you hold. If you ask it to make a paper trade, it **suggests** one, shown under its answer with a **Review** button. It places nothing: Review opens the trade window with the token and amount filled in, and the trade only happens when you approve it in your wallet. When it is made, the CoTrader tells you in the chat.
+
+## What it is not
+
+- **Not real money.** Prices are real, the money is practice. A result here says little about how you would trade with real funds, where fees, slippage and nerves all count.
+- **Not a recommendation.** Nothing here tells you to buy or sell anything.
+- **Test network only.** Paper trading never touches your real balance, and test SOL cannot be sent to the main network.
