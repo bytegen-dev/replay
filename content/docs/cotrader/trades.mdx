@@ -20,7 +20,19 @@ A token with no live price shows **Dead**.
 
 ### Trading and transferring
 
-**Trade** opens a buy or sell window, priced by Jupiter. It signs with your **Replay wallet** if you signed in with email or Google, or with a wallet you connected. It is only available for a position in the wallet that signs. Your wallet shows the swap and asks you to approve it, and nothing is sent without that. **Transfer** works the same way, and asks you to confirm the address before it signs, because a send cannot be undone.
+**Trade** opens a buy or sell window, priced by Jupiter. It signs with your **Replay wallet** if you signed in with email or Google, or with a wallet you connected. It is only available for a position in the wallet that signs. Your wallet shows the swap and asks you to approve it, and nothing is sent without that. **Transfer** is covered [below](#transferring).
+
+### Transferring
+
+**Transfer** is on a wallet's card (or in its menu on a narrower screen) for a wallet you can use, and in the three dots of a position. From a wallet card you choose what to send from a **Token** list of everything the wallet holds, SOL and stablecoins included. From a position it starts with that token.
+
+- **Up to five wallets in one transfer.** Type each address, or pick one of your own wallets with the address-book button, give each an amount (**Max** fills what is left), and **Add another wallet** for more. It all goes in one transaction.
+- **Check the addresses.** You tick that you checked them before you can approve, because a transfer cannot be undone. Your wallet then shows the transfer and asks you to approve it.
+- **Private transfer** is shown, switched off, as [coming soon](/docs/cotrader/coming-soon).
+
+**Network fees are paid in SOL.** If a wallet has none, the window says so, and **Deposit SOL** opens the wallet's address to send some to, in the same window, with a way back to your transfer.
+
+**Ghost Gas** is an option for a wallet with no SOL, where it is available: **Use Ghost Gas** has [Ghost](https://ghostlabshq.xyz) pay the network fee from prepaid credit. It is only for your **Replay wallet**, only for **USDC**, and only to **one** wallet at a time. You choose it each time (it is never automatic), and you sign a short message asking for it, which sends nothing and costs nothing, before you approve the transfer. If it is not offered, add a little SOL instead. Ghost can limit how many transfers it covers in an hour, and the window says when that happens.
 
 ## History
 
