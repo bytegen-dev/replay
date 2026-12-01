@@ -138,7 +138,7 @@ export default function LandingPage() {
               text={HERO_DESCRIPTION}
             />
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href="#cotrader" className="cut-btn cut-btn-solid inline-flex h-12 items-center justify-center gap-2.5 px-7 text-base font-bold">
+              <a href={APP_URL} className="cut-btn cut-btn-solid inline-flex h-12 items-center justify-center gap-2.5 px-7 text-base font-bold">
                 <Bot className="size-5" aria-hidden />
                 Put a CoTrader on watch
               </a>
